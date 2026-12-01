@@ -17,6 +17,10 @@ spec:
     - adding-capabilities-strict
     - autogen-require-drop-all
     - autogen-adding-capabilities-strict
+  - policyName: disallow-capabilities
+    ruleNames:
+    - adding-capabilities
+    - autogen-adding-capabilities
   - policyName: disallow-privilege-escalation
     ruleNames:
     - privilege-escalation
@@ -29,6 +33,10 @@ spec:
     ruleNames:
     - check-seccomp-strict
     - autogen-check-seccomp-strict
+  - policyName: restrict-seccomp
+    ruleNames:
+    - check-seccomp
+    - autogen-check-seccomp
   match:
     any:
     - resources:
@@ -38,4 +46,12 @@ spec:
         selector:
           matchLabels:
             app.kubernetes.io/name: github-runner
+    # runner Pods only carry github.repository (not app.kubernetes.io/name), so match on that too
+    - resources:
+        kinds:
+        - Pod
+        selector:
+          matchExpressions:
+          - key: github.repository
+            operator: Exists
 {{- end }}
