@@ -403,7 +403,7 @@ def build_job_manifest(
     init_container = {
         "name": "init-runner-token",
         "image": INIT_IMAGE,
-        "imagePullPolicy": "IfNotPresent",
+        "imagePullPolicy": "Always",
         "env": registration_env
         + [
             {"name": "GITHUB_RUNNER_TOKEN_DEST", "value": RUNNER_TOKEN_DEST},
@@ -427,7 +427,7 @@ def build_job_manifest(
     run_container: dict[str, Any] = {
         "name": "runner",
         "image": JOB_IMAGE,
-        "imagePullPolicy": "IfNotPresent",
+        "imagePullPolicy": "Always",
         "command": ["/bin/bash", "-c"],
         "args": [
             "/app/config.sh --unattended --ephemeral --url "
